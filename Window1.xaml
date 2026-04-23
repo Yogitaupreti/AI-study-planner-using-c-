@@ -1,0 +1,107 @@
+﻿<Window x:Class="AIStudyPlanner.Window1"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AI Study Planner" Height="600" Width="900"
+        Background="#0F172A">
+
+    <Grid Margin="20">
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="1.5*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- LEFT PANEL -->
+        <StackPanel Grid.Column="0" Margin="10">
+
+            <TextBlock Text="AI Study Planner"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       Margin="0 0 0 20"/>
+
+            <!-- SUBJECT -->
+            <TextBox x:Name="txtSubject" Text="Subject"
+                     Margin="0 5" Height="35"
+                     Background="#1E293B" Foreground="Gray"
+                     GotFocus="txtSubject_GotFocus"/>
+
+            <!-- ❌ REMOVED TIME BOX -->
+
+            <!-- DIFFICULTY -->
+            <ComboBox x:Name="cmbDifficulty" Margin="0 5" Height="35"
+                      Background="#1E293B" Foreground="White"
+                      SelectedIndex="0">
+                <ComboBoxItem Content="Easy"/>
+                <ComboBoxItem Content="Medium"/>
+                <ComboBoxItem Content="Hard"/>
+            </ComboBox>
+
+            <!-- BUTTONS -->
+            <Button Content="Add Task"
+                    Height="40" Margin="0 10"
+                    Background="#22C55E"
+                    Foreground="White"
+                    Click="AddTask_Click"/>
+
+            <Button Content="Generate AI Plan"
+                    Height="40"
+                    Background="#3B82F6"
+                    Foreground="White"
+                    Click="GeneratePlan_Click"/>
+
+            <!-- TIMER -->
+            <TextBox x:Name="txtTimer" Text="25"
+                     Margin="0 15" Height="35"
+                     Background="#1E293B" Foreground="White"/>
+
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Start"
+                        Width="80"
+                        Background="Green"
+                        Foreground="White"
+                        Click="StartTimer_Click"/>
+
+                <Button Content="Stop"
+                        Width="80"
+                        Margin="10 0"
+                        Background="Red"
+                        Foreground="White"
+                        Click="StopTimer_Click"/>
+            </StackPanel>
+
+            <TextBlock x:Name="lblTimer"
+                       Text="00:00"
+                       FontSize="28"
+                       Foreground="White"
+                       Margin="0 10"/>
+
+        </StackPanel>
+
+        <!-- RIGHT PANEL -->
+        <StackPanel Grid.Column="1" Margin="10">
+
+            <TextBlock Text="Your Tasks" Foreground="White"/>
+            <ListBox x:Name="taskList"
+                     Height="120"
+                     Margin="0 5"
+                     Background="#1E293B"
+                     Foreground="White"/>
+
+            <TextBlock Text="AI Plan" Foreground="White"/>
+            <ListBox x:Name="planList"
+                     Height="150"
+                     Margin="0 5"
+                     Background="#1E293B"
+                     Foreground="White"/>
+
+            <TextBlock Text="Study Graph" Foreground="White"/>
+
+            <!-- GRAPH -->
+            <Canvas x:Name="graphCanvas"
+                    Height="150"
+                    Background="#1E293B"/>
+        </StackPanel>
+
+    </Grid>
+</Window>
